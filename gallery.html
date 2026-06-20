@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="author" content="Metro Furniture House">
+  <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+  <meta name="description" content="Browse real-life delivery photos and videos of our furniture delivered to customer homes in Hubballi. Direct WhatsApp inquiry available." />
+  <meta name="keywords" content="furniture delivery photos, customer homes hubli, custom furniture gallery hubli, sofa delivery hubli" />
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <title>Customer Deliveries Gallery | Metro Furniture House Hubballi</title>
+
+  <style>
+    /* Gallery-specific custom styles */
+    .gallery-filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 30px 0 40px 0;
+      flex-wrap: wrap;
+    }
+    
+    .gallery-filter-btn {
+      background: #ffffff;
+      border: 1px solid var(--beige-card);
+      color: var(--text-dark);
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    
+    .gallery-filter-btn:hover {
+      border-color: var(--dark-wood-dark);
+      color: var(--dark-wood-dark);
+    }
+    
+    .gallery-filter-btn.active {
+      background: var(--dark-wood-dark);
+      color: #ffffff;
+      border-color: var(--dark-wood-dark);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    
+    .gallery-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+    
+    .gallery-media-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 75%; /* 4:3 Aspect Ratio */
+      background: #f7f7f7;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .gallery-media-wrapper img, 
+    .gallery-media-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-card:hover .gallery-media-wrapper img,
+    .gallery-card:hover .gallery-media-wrapper video {
+      transform: scale(1.05);
+    }
+    
+    .video-play-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      background: rgba(59, 93, 80, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+    
+    .gallery-card:hover .video-play-overlay {
+      background: var(--gold);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    
+    .gallery-card-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    
+    .gallery-caption {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    
+    .gallery-date {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .gallery-btn-wa {
+      background: #25d366;
+      color: #ffffff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      width: 100%;
+    }
+    
+    .gallery-btn-wa:hover {
+      background: #128c7e;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    
+    /* Dynamic Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 20, 0.95);
+      z-index: 1050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .lightbox-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 85%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .lightbox-media-container {
+      background: #000000;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .lightbox-media-container img,
+    .lightbox-media-container video {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+    
+    .lightbox-caption {
+      color: #ffffff;
+      margin-top: 15px;
+      font-size: 16px;
+      text-align: center;
+      font-weight: 500;
+      background: rgba(0,0,0,0.6);
+      padding: 8px 20px;
+      border-radius: 20px;
+      max-width: 600px;
+      line-height: 1.4;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 30px;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+    
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+    
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .lightbox-arrow:hover {
+      background: var(--gold);
+      color: var(--text-dark);
+    }
+    
+    .lightbox-arrow-left {
+      left: -70px;
+    }
+    
+    .lightbox-arrow-right {
+      right: -70px;
+    }
+    
+    @media (max-width: 768px) {
+      .lightbox-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        background: rgba(0,0,0,0.5);
+      }
+      .lightbox-arrow-left {
+        left: 5px;
+      }
+      .lightbox-arrow-right {
+        right: 5px;
+      }
+      .lightbox-close {
+        right: 10px;
+        top: -40px;
+      }
+    }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px dashed var(--beige-card);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    
+    .empty-state i {
+      color: var(--beige-card-hover);
+      margin-bottom: 15px;
+    }
+    
+    .empty-state h3 {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    
+    .empty-state p {
+      color: var(--text-light);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Festival Promo Bar -->
+  <div id="festival-promo-bar" style="display:none;"></div>
+
+  <!-- Start Header/Navigation -->
+  <nav class="custom-navbar navbar navbar-expand-md navbar-dark bg-dark" aria-label="Metro Furniture House navigation bar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Metro Furniture<span>.</span></a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsMetro" aria-controls="navbarsMetro" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarsMetro">
+        <ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="shop.html">Collection</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="blog.html">Blog</a></li>
+          <li><a class="nav-link" href="contact.html">Contact Us</a></li>
+          <li class="nav-item active"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        </ul>
+
+        <div class="ms-md-4 d-none d-lg-block">
+          <a href="tel:+919611155949" class="btn btn-sm btn-secondary"><i class="fa fa-phone me-1"></i> Call Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- End Header/Navigation -->
+
+  <!-- Start Hero Section -->
+  <div class="hero">
+    <div class="container">
+      <div class="row justify-content-between align-items-center">
+        <div class="col-lg-6">
+          <div class="intro-excerpt">
+            <h1>Delivery <span class="d-block text-primary">Gallery</span></h1>
+            <p class="mb-4">Witness real photos and videos of our bespoke and showroom furniture delivered to happy customer homes across Hubballi-Dharwad. Quality speaks for itself.</p>
+            <p>
+              <a href="shop.html" class="btn btn-secondary me-2">Browse Catalog</a>
+              <a href="tel:+919611155949" class="btn btn-white-outline"><i class="fa fa-phone me-2"></i>Call Now</a>
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-img-wrap">
+            <img src="images/couch.png" class="img-fluid" alt="Metro Furniture Gallery">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Hero Section -->
+
+  <!-- Start Gallery Grid Section -->
+  <div class="untree_co-section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-4">
+        <div class="col-md-8">
+          <h2 class="section-title">Happy Customer Homes</h2>
+          <p class="text-muted">Real pictures taken directly after delivery and professional assembly inside clients' homes.</p>
+        </div>
+      </div>
+
+      <!-- Filter Categories -->
+      <div class="gallery-filter-container">
+        <button class="gallery-filter-btn active" onclick="filterGallery('all')">All Deliveries</button>
+        <button class="gallery-filter-btn" onclick="filterGallery('image')"><i class="fa fa-image me-1"></i> Photos</button>
+        <button class="gallery-filter-btn" onclick="filterGallery('video')"><i class="fa fa-video me-1"></i> Videos</button>
+      </div>
+
+      <!-- Dynamic Gallery Grid -->
+      <div class="gallery-grid" id="gallery-container">
+        <!-- Rendered Dynamically via JS -->
+      </div>
+    </div>
+  </div>
+  <!-- End Gallery Grid Section -->
+
+  <!-- Start Dynamic Lightbox -->
+  <div class="lightbox-modal" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox(event)"><i class="fa fa-times"></i></button>
+      <button class="lightbox-arrow lightbox-arrow-left" onclick="navigateLightbox(-1)"><i class="fa fa-chevron-left"></i></button>
+      
+      <div class="lightbox-media-container" id="lightbox-media">
+        <!-- Rendered image/video dynamically -->
+      </div>
+      
+      <div class="lightbox-caption" id="lightbox-title">
+        <!-- Caption rendered here -->
+      </div>
+      
+      <button class="lightbox-arrow lightbox-arrow-right" onclick="navigateLightbox(1)"><i class="fa fa-chevron-right"></i></button>
+    </div>
+  </div>
+  <!-- End Dynamic Lightbox -->
+
+  <!-- Start Footer Section -->
+  <footer class="footer-section">
+    <div class="container relative">
+
+      <div class="row g-5 mb-5">
+        <div class="col-lg-4">
+          <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Metro Furniture<span>.</span></a></div>
+          <p class="mb-4">Hubballi's leading showroom offering high-quality sofas, modular wardrobes, bespoke beds, marble dining tables, and customized solid wood carvings.</p>
+
+          <ul class="list-unstyled custom-social">
+            <li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
+            <li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
+            <li><a href="#"><span class="fa fa-brands fa-whatsapp"></span></a></li>
+            <li><a href="tel:+919611155949"><span class="fa fa-phone"></span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row links-wrap">
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="shop.html">Collection</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li><a href="tel:+919611155949">Support Call</a></li>
+                <li><a href="contact.html#location">Showroom Location</a></li>
+                <li><a href="contact.html">Custom Quotes</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li><a href="services.html">Sofa Sets</a></li>
+                <li><a href="services.html">Beds &amp; Mattresses</a></li>
+                <li><a href="services.html">Dining Tables</a></li>
+                <li><a href="services.html">Modular Units</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li>Monday – Sunday</li>
+                <li>10:30 AM – 9:00 PM</li>
+                <li>Hubballi, India</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top copyright">
+        <div class="row pt-4">
+          <div class="col-lg-6">
+            <p class="mb-2 text-center text-lg-start">Copyright &copy; <script>document.write(new Date().getFullYear());</script> Metro Furniture House Hubballi. All Rights Reserved.</p>
+          </div>
+          <div class="col-lg-6 text-center text-lg-end">
+            <ul class="list-unstyled d-inline-flex ms-auto">
+              <li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+              <li class="me-4"><a href="#">Privacy Policy</a></li>
+              <li><a href="admin.html"><i class="fa fa-lock"></i> Admin Login</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- End Footer Section --> 
+
+  <!-- Floating WhatsApp Widget -->
+  <a href="https://wa.me/919611155949?text=Hi%20Metro%20Furniture%20House%2C%20I%20would%20like%20to%20inquire%20about%20your%20furniture%20collection." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Sticky Mobile Call Bar -->
+  <div class="mobile-call-bar">
+    <a href="tel:+919611155949" class="call-btn call-primary"><i class="fa fa-phone"></i> Call Showroom</a>
+    <a href="https://wa.me/919611155949?text=Hi%20Metro%20Furniture%20House%2C%20I%20would%20like%20to%20inquire%20about%20your%20furniture." class="call-btn call-secondary" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    // Seeding default delivery items if localStorage is empty
+    const DEFAULT_GALLERY_ITEMS = [
+      {
+        id: "d1",
+        image_url: "images/img-grid-1.jpg",
+        caption: "Luxury L-Shape Wooden Sofa Set delivered to customer home in Shirur Park, Hubballi.",
+        type: "image",
+        created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: "d2",
+        image_url: "images/product-3.png",
+        caption: "Teak wood King Bed with Hydraulic Storage completed and set up at Keshwapur showroom.",
+        type: "image",
+        created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: "d3",
+        image_url: "images/img-grid-2.jpg",
+        caption: "Custom 4-door modular sliding wardrobe with mirror glass delivered to Akshay Park.",
+        type: "image",
+        created_at: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: "d4",
+        image_url: "images/img-grid-3.jpg",
+        caption: "Italian design white marble dining table set with 6 chairs delivered in Vidyanagar.",
+        type: "image",
+        created_at: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: "d5",
+        image_url: "images/why-choose-us-img.jpg",
+        caption: "Bespoke modern high-back accent chairs installed for a client study room in Gokul Road.",
+        type: "image",
+        created_at: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: "d6",
+        image_url: "images/sofa.png",
+        caption: "Royal Chesterfield Velvet Sofa Set delivered to our premium villa customer in Hubballi.",
+        type: "image",
+        created_at: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ];
+
+    let currentFilter = 'all';
+    let galleryItems = [];
+    let activeIndex = -1;
+
+    // Track views analytics page load
+    try {
+      trackPageView();
+    } catch (e) {
+      console.warn("Analytics error", e);
+    }
+
+    // Initialize gallery
+    function initGallery() {
+      // Check if gallery exists in local storage
+      let saved = localStorage.getItem('mfh_gallery');
+      if (!saved || JSON.parse(saved).length === 0) {
+        localStorage.setItem('mfh_gallery', JSON.stringify(DEFAULT_GALLERY_ITEMS));
+      }
+      
+      loadAndRender();
+
+      // Load promo offer banner
+      try {
+        loadFestivalOffer();
+      } catch (e) {
+        console.warn("Promo offer error", e);
+      }
+
+      // Hook calls and whatsapp click tracking
+      document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+        el.addEventListener('click', () => {
+          try { trackCallClick(); } catch(e) {}
+        });
+      });
+      document.querySelectorAll('a[href*="wa.me"]').forEach(el => {
+        el.addEventListener('click', () => {
+          try { trackWhatsAppClick(); } catch(e) {}
+        });
+      });
+    }
+
+    function loadAndRender() {
+      try {
+        galleryItems = getDeliveryGallery();
+      } catch (e) {
+        galleryItems = DEFAULT_GALLERY_ITEMS;
+      }
+      renderGallery();
+    }
+
+    // Render gallery grid
+    function renderGallery() {
+      const container = document.getElementById('gallery-container');
+      if (!container) return;
+
+      const filtered = galleryItems.filter(item => {
+        if (currentFilter === 'all') return true;
+        return item.type === currentFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fa fa-images fa-3x"></i>
+            <h3>No Deliveries Found</h3>
+            <p>We haven't uploaded any items for this category yet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, index) => {
+        // Build inquiry text for WhatsApp
+        const waMsg = `Hello Metro Furniture House,\n\nI saw a delivery in your gallery: "${item.caption}".\n\nI want to inquire about ordering a similar design. Please share details.\n\nThank you!`;
+        const waLink = `https://wa.me/919611155949?text=${encodeURIComponent(waMsg)}`;
+        
+        // Find index of this item in the filtered array for lightbox navigation
+        const globalIndex = galleryItems.findIndex(g => g.id === item.id);
+
+        return `
+          <div class="gallery-card">
+            <div class="gallery-media-wrapper" onclick="openLightbox(${globalIndex})">
+              ${item.type === 'video' 
+                ? `<video src="${item.image_url}" muted loop playsinline></video>
+                   <div class="video-play-overlay"><i class="fa fa-play"></i></div>` 
+                : `<img src="${item.image_url}" alt="Furniture Delivery">`
+              }
+            </div>
+            <div class="gallery-card-content">
+              <div>
+                <p class="gallery-caption">${item.caption || 'Premium furniture delivery'}</p>
+                <div class="gallery-date">
+                  <i class="far fa-calendar-alt"></i> 
+                  <span>${new Date(item.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                </div>
+              </div>
+              <a href="${waLink}" target="_blank" class="gallery-btn-wa" onclick="trackWA()">
+                <i class="fab fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Auto-play videos on hover (mute first for browser compliance)
+      const videoElements = container.querySelectorAll('.gallery-media-wrapper video');
+      videoElements.forEach(video => {
+        const wrapper = video.parentElement;
+        wrapper.addEventListener('mouseenter', () => video.play().catch(e => {}));
+        wrapper.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+    }
+
+    // Filter gallery items
+    function filterGallery(category) {
+      currentFilter = category;
+      
+      // Update filter button active states
+      const buttons = document.querySelectorAll('.gallery-filter-btn');
+      buttons.forEach(btn => {
+        if (btn.getAttribute('onclick').includes(`'${category}'`)) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      
+      renderGallery();
+    }
+
+    // Track WhatsApp clicks
+    function trackWA() {
+      try {
+        trackWhatsAppClick();
+      } catch (e) {
+        console.warn("Analytics error", e);
+      }
+    }
+
+    // LIGHTBOX CONTROLS
+    function openLightbox(index) {
+      activeIndex = index;
+      const modal = document.getElementById('lightbox');
+      if (!modal) return;
+      
+      renderLightboxContent();
+      
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Lock background scrolling
+      
+      // Keyboard events
+      document.addEventListener('keydown', handleKeyPress);
+    }
+
+    function closeLightbox(event) {
+      const modal = document.getElementById('lightbox');
+      if (!modal) return;
+      
+      // Pause any video inside the lightbox before closing
+      const video = modal.querySelector('video');
+      if (video) video.pause();
+      
+      modal.classList.remove('active');
+      document.body.style.overflow = ''; // Unlock background scrolling
+      
+      document.removeEventListener('keydown', handleKeyPress);
+    }
+
+    function renderLightboxContent() {
+      const mediaContainer = document.getElementById('lightbox-media');
+      const titleContainer = document.getElementById('lightbox-title');
+      
+      if (!mediaContainer || !titleContainer || activeIndex < 0 || activeIndex >= galleryItems.length) return;
+      
+      const item = galleryItems[activeIndex];
+      
+      if (item.type === 'video') {
+        mediaContainer.innerHTML = `<video src="${item.image_url}" controls autoplay loop style="max-width:100%; max-height:70vh;"></video>`;
+      } else {
+        mediaContainer.innerHTML = `<img src="${item.image_url}" alt="Full size photo" style="max-width:100%; max-height:70vh;">`;
+      }
+      
+      titleContainer.textContent = item.caption || 'Metro Furniture Delivery';
+    }
+
+    function navigateLightbox(direction) {
+      if (galleryItems.length <= 1) return;
+      
+      activeIndex += direction;
+      
+      // Wrap around
+      if (activeIndex >= galleryItems.length) {
+        activeIndex = 0;
+      } else if (activeIndex < 0) {
+        activeIndex = galleryItems.length - 1;
+      }
+      
+      renderLightboxContent();
+    }
+
+    function handleKeyPress(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        navigateLightbox(1);
+      } else if (e.key === 'ArrowLeft') {
+        navigateLightbox(-1);
+      }
+    }
+
+    // Start on DOM content loaded
+    document.addEventListener('DOMContentLoaded', initGallery);
+  </script>
+</body>
+</html>

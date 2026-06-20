@@ -132,7 +132,7 @@
             <h3 class="mb-4" style="font-family:'Outfit',sans-serif; font-weight:700;">Send Product Inquiry</h3>
             <p class="text-muted small">Fill out the form below, and our showroom team will call you back with details and pricing.</p>
             
-            <form action="#" method="POST" onsubmit="alert('Thank you for your inquiry! Our showroom representative will contact you shortly.'); return false;">
+            <form action="#" method="POST" onsubmit="try { trackBooking(); } catch(e) {} alert('Thank you for your inquiry! Our showroom representative will contact you shortly.'); return false;">
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <div class="form-group">
@@ -290,7 +290,8 @@
           <div class="col-lg-6 text-center text-lg-end">
             <ul class="list-unstyled d-inline-flex ms-auto">
               <li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
-              <li><a href="#">Privacy Policy</a></li>
+              <li class="me-4"><a href="#">Privacy Policy</a></li>
+              <li><a href="admin.html"><i class="fa fa-lock"></i> Admin Login</a></li>
             </ul>
           </div>
         </div>
@@ -313,6 +314,29 @@
 
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/tiny-slider.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Analytics
+      try {
+        trackPageView();
+      } catch (e) {
+        console.warn("Analytics error", e);
+      }
+
+      // 2. Global Call & WhatsApp Clicks tracker
+      document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+        el.addEventListener('click', () => {
+          try { trackCallClick(); } catch(e) {}
+        });
+      });
+      document.querySelectorAll('a[href*="wa.me"]').forEach(el => {
+        el.addEventListener('click', () => {
+          try { trackWhatsAppClick(); } catch(e) {}
+        });
+      });
+    });
+  </script>
   <script src="js/custom.js"></script>
 </body>
 

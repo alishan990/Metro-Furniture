@@ -14,10 +14,52 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   <link href="css/tiny-slider.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <style>
+    .shop-category-card {
+      background: #ffffff;
+      border: 1px solid var(--beige-card);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .shop-category-card:hover, .shop-category-card.active {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.06);
+      background: #fbfbfb;
+    }
+    .shop-category-card.active {
+      background: var(--beige-bg);
+      border-width: 2px;
+    }
+    .shop-category-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .shop-category-name {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+  </style>
   <title>Our Collection | Metro Furniture House Hubballi</title>
 </head>
 
 <body>
+
+  <!-- Festival Promo Bar -->
+  <div id="festival-promo-bar" style="display:none;"></div>
 
   <!-- Start Header/Navigation -->
   <nav class="custom-navbar navbar navbar-expand-md navbar-dark bg-dark" aria-label="Metro Furniture House navigation bar">
@@ -62,7 +104,7 @@
         </div>
         <div class="col-lg-6">
           <div class="hero-img-wrap">
-            <img src="images/sofa.png" class="img-fluid" alt="Shop Collections">
+            <img src="images/couch.png" class="img-fluid" alt="Collection Page">
           </div>
         </div>
       </div>
@@ -70,101 +112,33 @@
   </div>
   <!-- End Hero Section -->
 
-  <!-- Start Products Showcase -->
+  <!-- Start Catalog Section -->
   <div class="untree_co-section">
     <div class="container">
-      <div class="row g-4">
-        <!-- Item 1: Sofas -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/sofa.png" class="img-fluid product-thumbnail" alt="Luxury Velvet Sofa">
-            <h3>Luxury Velvet Sofa Set</h3>
-            <strong>Premium Custom</strong>
-            <p class="text-muted small px-2">Ergonomic seating with durable foam and premium velvet fabric.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20Luxury%20Velvet%20Sofa%20Set." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 2: Beds -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/product-3.png" class="img-fluid product-thumbnail" alt="King Bed">
-            <h3>King Size Modular Bed</h3>
-            <strong>Premium Teak Wood</strong>
-            <p class="text-muted small px-2">Comes with hydraulic storage and soft padded headrest styling.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20King%20Size%20Modular%20Bed." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 3: Dining -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/bowl-3.png" class="img-fluid product-thumbnail" alt="Marble Dining">
-            <h3>6-Seater Marble Dining Set</h3>
-            <strong>Luxury Finish</strong>
-            <p class="text-muted small px-2">Solid stone dining table paired with premium leatherette chairs.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%206-Seater%20Marble%20Dining%20Set." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 4: Office -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/product-2.png" class="img-fluid product-thumbnail" alt="Office Chair">
-            <h3>Ergonomic Office Chair</h3>
-            <strong>High Back Rest</strong>
-            <p class="text-muted small px-2">Adjustable armrests, lumbar support, and synchro tilt mechanism.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20Ergonomic%20Office%20Chair." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 5: Sofas -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/product-1.png" class="img-fluid product-thumbnail" alt="Sectional Sofa">
-            <h3>L-Shape Sectional Sofa</h3>
-            <strong>Spacious Lounge</strong>
-            <p class="text-muted small px-2">Perfect for family rooms, upholstered in dirt-resistant fabrics.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20L-Shape%20Sectional%20Sofa." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 6: Beds -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/why-choose-us-img.jpg" class="img-fluid product-thumbnail" style="height: 140px; width: 100%; object-fit: cover; border-radius: 8px;" alt="Sliding Wardrobe">
-            <h3>Modular Sliding Wardrobe</h3>
-            <strong>Smart Storage</strong>
-            <p class="text-muted small px-2">Premium engineered wood with mirror sliding doors and internal lighting.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20Modular%20Sliding%20Wardrobe." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 7: Dining -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/bowl-2.png" class="img-fluid product-thumbnail" alt="Teak Dining Set">
-            <h3>Teak Wood Dining Table</h3>
-            <strong>Classic 4-Seater</strong>
-            <p class="text-muted small px-2">Elegant grains of natural teakwood with cushioned dining chairs.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20Teak%20Wood%20Dining%20Table." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
-          </div>
-        </div>
-
-        <!-- Item 8: Office/Custom -->
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div class="product-item">
-            <img src="images/couch.png" class="img-fluid product-thumbnail" alt="Accent Chair">
-            <h3>Luxury Sofa Chair</h3>
-            <strong>Custom Accent</strong>
-            <p class="text-muted small px-2">Upholstered in rich beige fabrics, featuring gold plated steel legs.</p>
-            <a href="https://wa.me/919611155949?text=Hi%2C%20I%20am%20interested%20in%20inquiring%20about%20the%20Luxury%20Sofa%20Chair." target="_blank" class="btn btn-sm btn-secondary w-100 mt-2"><i class="fa-brands fa-whatsapp me-1"></i> Inquire on WhatsApp</a>
+      
+      <!-- Smart Search Bar -->
+      <div class="row mb-5 justify-content-center">
+        <div class="col-md-6 text-center">
+          <div class="search-bar-wrap" style="position:relative; width: 100%;">
+            <i class="fa fa-search" style="position:absolute; left:15px; top:15px; color:var(--text-light);"></i>
+            <input type="text" id="shop-search-input" class="form-control" placeholder="Search furniture (e.g. Sofa under ₹30,000, King size bed)..." style="padding-left:45px; height:50px; border-radius:30px;" oninput="onShopSearch(this.value)">
           </div>
         </div>
       </div>
+
+      <!-- Categories Container -->
+      <div class="row mb-5 justify-content-center" id="shop-categories-container">
+        <!-- Dynamically loaded -->
+      </div>
+
+      <!-- Products Grid -->
+      <div class="row" id="shop-products-grid">
+        <!-- Dynamically loaded -->
+      </div>
+
     </div>
   </div>
-  <!-- End Products Showcase -->
+  <!-- End Catalog Section -->
 
   <!-- Start Footer Section -->
   <footer class="footer-section">
@@ -255,7 +229,8 @@
           <div class="col-lg-6 text-center text-lg-end">
             <ul class="list-unstyled d-inline-flex ms-auto">
               <li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
-              <li><a href="#">Privacy Policy</a></li>
+              <li class="me-4"><a href="#">Privacy Policy</a></li>
+              <li><a href="admin.html"><i class="fa fa-lock"></i> Admin Login</a></li>
             </ul>
           </div>
         </div>
@@ -279,6 +254,144 @@
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/tiny-slider.js"></script>
   <script src="js/custom.js"></script>
-</body>
+  <script src="js/store.js"></script>
+  <script>
+    let activeCategoryId = 'all';
+    let searchQuery = '';
 
+    function initShop() {
+      // Track page views
+      try { trackPageView(); } catch (e) {}
+
+      // Parse category query parameter
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      if (catParam) {
+        activeCategoryId = catParam;
+      }
+
+      // Load Promo Bar
+      try { loadFestivalOffer(); } catch (e) {}
+
+      // Setup Call Button and WhatsApp click tracking
+      document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+        el.addEventListener('click', () => {
+          try { trackCallClick(); } catch(e) {}
+        });
+      });
+      document.querySelectorAll('a[href*="wa.me"]').forEach(el => {
+        el.addEventListener('click', () => {
+          try { trackWhatsAppClick(); } catch(e) {}
+        });
+      });
+
+      renderShopCategories();
+      renderShopProducts();
+    }
+
+    function renderShopCategories() {
+      const container = document.getElementById('shop-categories-container');
+      if (!container) return;
+      
+      const cats = getCategories();
+      
+      container.innerHTML = `
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-3">
+          <div class="shop-category-card ${activeCategoryId === 'all' ? 'active' : ''}" onclick="selectShopCategory('all')">
+            <img src="images/couch.png" alt="All Collections">
+            <div class="shop-category-name">All Products</div>
+          </div>
+        </div>
+      ` + cats.map(c => `
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-3">
+          <div class="shop-category-card ${activeCategoryId === c.id ? 'active' : ''}" onclick="selectShopCategory('${c.id}')">
+            <img src="${c.image_url || 'images/couch.png'}" alt="${c.name}" onerror="this.src='images/couch.png'">
+            <div class="shop-category-name">${c.name}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectShopCategory(catId) {
+      activeCategoryId = catId;
+      searchQuery = '';
+      const input = document.getElementById('shop-search-input');
+      if (input) input.value = '';
+      
+      renderShopCategories();
+      renderShopProducts();
+    }
+
+    function onShopSearch(val) {
+      searchQuery = val.trim();
+      if (searchQuery) {
+        activeCategoryId = 'all';
+      }
+      renderShopCategories();
+      renderShopProducts();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const input = document.getElementById('shop-search-input');
+      if (input) input.value = '';
+      
+      renderShopCategories();
+      renderShopProducts();
+    }
+
+    function renderShopProducts() {
+      const grid = document.getElementById('shop-products-grid');
+      if (!grid) return;
+      
+      let products = [];
+      if (searchQuery) {
+        products = smartSearchProducts(searchQuery);
+      } else {
+        products = getProducts();
+        if (activeCategoryId !== 'all') {
+          products = products.filter(p => p.category_id === activeCategoryId);
+        }
+      }
+      
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="fa fa-couch fa-3x mb-3 text-muted"></i>
+            <h3>No Products Found</h3>
+            <p class="text-muted">There are no products matching your query.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      grid.innerHTML = products.map(p => {
+        const waMsg = `Hello Metro Furniture House,\n\nI am interested in ${p.name}.\n\nPlease send price, dimensions, colors, availability, and delivery details.`;
+        const waLink = `https://wa.me/919611155949?text=${encodeURIComponent(waMsg)}`;
+        
+        try { trackProductView(p.id); } catch(e) {}
+        
+        return `
+          <div class="col-12 col-md-4 col-lg-3 mb-4">
+            <div class="product-item" style="height:100%; display:flex; flex-direction:column; justify-content:space-between; background:#ffffff; border-radius:12px; border:1px solid rgba(0,0,0,0.05); padding:15px; box-shadow:0 4px 15px rgba(0,0,0,0.02); transition:all 0.3s ease;">
+              <div style="cursor:pointer;" onclick="window.open('${waLink}', '_blank')">
+                <img src="${p.image_url || 'images/couch.png'}" class="img-fluid product-thumbnail" alt="${p.name}" style="height:170px; width:100%; object-fit:cover; border-radius:8px;">
+                <h3 class="mt-3" style="font-size:16px; font-weight:600; min-height:44px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${p.name}</h3>
+                <strong style="color:var(--gold); font-size:16px;">${p.price ? formatPrice(p.price) : 'Price on Request'}</strong>
+                <p class="text-muted small mt-2" style="display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; font-size:12px; line-height:1.4; min-height:50px;">${p.description || 'Premium design handcrafted for ultimate comfort and durability.'}</p>
+              </div>
+              <a href="${waLink}" target="_blank" class="btn btn-sm btn-secondary w-100 mt-2" onclick="trackWA()"><i class="fa-brands fa-whatsapp me-1"></i> Ask About This Product</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function trackWA() {
+      try { trackWhatsAppClick(); } catch(e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', initShop);
+  </script>
+</body>
 </html>

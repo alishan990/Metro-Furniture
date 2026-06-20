@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Metro Furniture House</title>
+  <link rel="icon" href="images/favicon.png" type="image/x-icon">
+  <link href="css/admin.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ─── LOGIN PAGE ─────────────────────────────────────────────────────── -->
+<div id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-emblem"><i class="fa fa-crown"></i></div>
+      <h1>Metro Furniture</h1>
+      <p>Admin Control Panel</p>
+    </div>
+    <div id="login-error" class="login-error"></div>
+    <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="login-email" class="form-control" placeholder="admin@metrofurniture.in" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-gold btn-full btn-lg" id="login-btn">
+        <i class="fa fa-sign-in-alt"></i> Sign In to Dashboard
+      </button>
+    </form>
+    <div class="login-footer-link">
+      <a href="index.html"><i class="fa fa-arrow-left"></i> Back to Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SIDEBAR BACKDROP ────────────────────────────────────────────────── -->
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+<!-- ─── ADMIN APP ────────────────────────────────────────────────────────── -->
+<div id="admin-app">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa fa-crown"></i></div>
+      <div class="logo-text">
+        <h2>Metro Furniture</h2>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="showTab('dashboard')"><i class="fa fa-chart-pie"></i> Dashboard</div>
+
+      <div class="nav-section-label">Content</div>
+      <div class="nav-item" onclick="showTab('banner')"><i class="fa fa-image"></i> Homepage Banner</div>
+      <div class="nav-item" onclick="showTab('categories')"><i class="fa fa-tags"></i> Categories</div>
+      <div class="nav-item" onclick="showTab('products')"><i class="fa fa-couch"></i> Products</div>
+
+      <div class="nav-section-label">Media</div>
+      <div class="nav-item" onclick="showTab('gallery')"><i class="fa fa-images"></i> Delivery Gallery</div>
+      <div class="nav-item" onclick="showTab('testimonials')"><i class="fa fa-star"></i> Testimonials</div>
+      <div class="nav-item" onclick="showTab('offers')"><i class="fa fa-percent"></i> Festival Offers</div>
+
+      <div class="nav-section-label">Analytics</div>
+      <div class="nav-item" onclick="showTab('analytics')"><i class="fa fa-chart-bar"></i> Site Analytics</div>
+
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" onclick="showTab('security')"><i class="fa fa-lock"></i> Change Password</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="nav-item" onclick="window.open('gallery.html','_blank')"><i class="fa fa-images"></i> View Gallery</div>
+      <div class="nav-item" onclick="window.open('index.html','_blank')"><i class="fa fa-external-link-alt"></i> View Website</div>
+      <div class="nav-item" onclick="handleLogout()"><i class="fa fa-sign-out-alt"></i> Sign Out</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <button class="btn-topbar-icon" id="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-actions">
+        <span class="topbar-badge" id="admin-badge">Admin</span>
+        <a href="index.html" target="_blank" class="btn-topbar-icon"><i class="fa fa-external-link-alt"></i></a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- ═══ DASHBOARD ════════════════════════════════════════════════════ -->
+      <div class="tab-panel active" id="tab-dashboard">
+        <div class="section-header">
+          <div><h2>Welcome Back 👋</h2><p>Metro Furniture House — Admin Panel</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon gold"><i class="fa fa-couch"></i></div><div class="stat-info"><h3 id="stat-products">0</h3><p>Total Products</p></div></div>
+          <div class="stat-card"><div class="stat-icon wood"><i class="fa fa-tags"></i></div><div class="stat-info"><h3 id="stat-categories">0</h3><p>Categories</p></div></div>
+          <div class="stat-card"><div class="stat-icon green"><i class="fa fa-images"></i></div><div class="stat-info"><h3 id="stat-gallery">0</h3><p>Gallery Photos</p></div></div>
+          <div class="stat-card"><div class="stat-icon blue"><i class="fa fa-star"></i></div><div class="stat-info"><h3 id="stat-testimonials">0</h3><p>Reviews</p></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="admin-card">
+            <div class="card-title"><i class="fa fa-bolt"></i> Quick Actions</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-gold" onclick="showTab('products');setTimeout(openProductModal,200)"><i class="fa fa-plus"></i> Add New Product</button>
+              <button class="btn btn-wood" onclick="showTab('gallery')"><i class="fa fa-camera"></i> Upload Delivery Photo</button>
+              <button class="btn btn-outline" onclick="showTab('testimonials');setTimeout(openTestimonialModal,200)"><i class="fa fa-star"></i> Add Testimonial</button>
+              <button class="btn btn-outline" onclick="showTab('banner')"><i class="fa fa-image"></i> Update Banner</button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="card-title"><i class="fa fa-info-circle"></i> Showroom Info</div>
+            <div style="font-size:13px;line-height:2;color:var(--text-secondary);">
+              <div><strong>Phone:</strong> +91 96111 55949</div>
+              <div><strong>WhatsApp:</strong> +91 96111 55949</div>
+              <div><strong>Hours:</strong> Mon–Sun, 10:30 AM – 9:00 PM</div>
+              <div><strong>City:</strong> Hubballi, Karnataka 580023</div>
+            </div>
+            <a href="https://wa.me/919611155949" target="_blank" class="btn btn-success btn-sm" style="margin-top:14px;"><i class="fab fa-whatsapp"></i> Open WhatsApp</a>
+          </div>
+        </div>
+        <div class="admin-card" style="margin-top:20px;background:linear-gradient(135deg,var(--wood-800),var(--wood-900));border-color:rgba(249,191,41,.2);">
+          <div class="card-title" style="color:#fff;border-color:rgba(249,191,41,.12);"><i class="fa fa-lock text-gold"></i> <span style="color:#fff;">Admin Login Details</span></div>
+          <div style="font-size:14px;color:rgba(255,255,255,.7);line-height:2;">
+            <div>📧 Email: <code style="color:var(--gold);">admin@metrofurniture.in</code></div>
+            <div>🔑 Password: <code style="color:var(--gold);">Metro@2025</code></div>
+            <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:8px;">To change credentials: open <code>js/store.js</code> → update ADMIN_EMAIL & ADMIN_PASSWORD</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ BANNER ════════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-banner">
+        <div class="section-header"><div><h2>Homepage Banner</h2><p>Update the main hero section of your website</p></div></div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-eye"></i> Live Preview</div>
+          <div class="banner-preview">
+            <div class="banner-preview-content">
+              <h3 id="banner-preview-title">Loading...</h3>
+              <p id="banner-preview-subtitle"></p>
+              <span class="preview-cta" id="banner-preview-cta">Visit Showroom</span>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-edit"></i> Edit Banner</div>
+          <form id="banner-form" onsubmit="saveBanner(event)">
+            <div class="form-group">
+              <label class="form-label">Headline <span class="required">*</span></label>
+              <input type="text" id="banner-title" class="form-control" placeholder="e.g. Modern Showroom Collection" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subheading <span class="required">*</span></label>
+              <textarea id="banner-subtitle" class="form-control" required></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Button Text</label>
+                <input type="text" id="banner-cta-text" class="form-control" placeholder="Explore Collection">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Button Link</label>
+                <input type="text" id="banner-cta-link" class="form-control" placeholder="shop.html">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hero Background Image</label>
+              <div class="upload-area">
+                <input type="file" id="banner-image-file" accept="image/*">
+                <div class="upload-icon"><i class="fa fa-image"></i></div>
+                <h4>Upload Banner Image</h4>
+                <p>JPG, PNG, WebP — tap to use phone camera</p>
+                <span class="camera-hint"><i class="fa fa-camera"></i> Take photo directly from phone</span>
+              </div>
+              <div id="banner-img-preview" style="margin-top:10px;"></div>
+            </div>
+            <div class="btn-actions">
+              <button type="submit" class="btn btn-gold"><i class="fa fa-save"></i> Save Banner</button>
+              <button type="button" class="btn btn-outline" onclick="loadBannerForm()"><i class="fa fa-undo"></i> Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="admin-card" style="margin-top:20px;">
+          <div class="card-title"><i class="fa fa-images"></i> Section Cover Images</div>
+          <form id="section-covers-form" onsubmit="saveSectionCovers(event)">
+            <div class="form-group">
+              <label class="form-label">Why Choose Us Cover Photo</label>
+              <div class="upload-area">
+                <input type="file" id="why-choose-us-file" accept="image/*">
+                <div class="upload-icon"><i class="fa fa-image"></i></div>
+                <h4>Upload "Why Choose Us" Image</h4>
+                <p>JPG, PNG, WebP — tap to take photo directly</p>
+              </div>
+              <div id="why-choose-us-preview" style="margin-top:10px;"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Footer Sofa Accent Photo</label>
+              <div class="upload-area">
+                <input type="file" id="footer-sofa-file" accept="image/*">
+                <div class="upload-icon"><i class="fa fa-image"></i></div>
+                <h4>Upload Footer Sofa Image</h4>
+                <p>JPG, PNG, WebP — tap to take photo directly</p>
+              </div>
+              <div id="footer-sofa-preview" style="margin-top:10px;"></div>
+            </div>
+            <div class="btn-actions">
+              <button type="submit" class="btn btn-gold"><i class="fa fa-save"></i> Save Section Images</button>
+              <button type="button" class="btn btn-outline" onclick="loadSectionCovers()"><i class="fa fa-undo"></i> Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ═══ CATEGORIES ════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-categories">
+        <div class="section-header">
+          <div><h2>Categories / Collections</h2><p>Manage your furniture category folders and cover images</p></div>
+          <button class="btn btn-gold" onclick="openCategoryModal()"><i class="fa fa-plus"></i> Add Category</button>
+        </div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-list"></i> All Categories</div>
+          <div id="categories-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ PRODUCTS ══════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-products">
+        <div class="section-header">
+          <div><h2>Products</h2><p>Add, edit and manage furniture products</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div class="search-bar-wrap">
+              <i class="fa fa-search"></i>
+              <input type="text" placeholder="Search products..." id="product-search" oninput="filterProducts(this.value)">
+            </div>
+            <button class="btn btn-gold" onclick="openProductModal()"><i class="fa fa-plus"></i> Add Product</button>
+          </div>
+        </div>
+        <div class="admin-card" style="padding:0;overflow:hidden;">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>New Arrival</th><th>Best Seller</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="products-table-body">
+                <tr><td colspan="7"><div class="loading-spinner"><div class="spinner"></div> Loading...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ GALLERY ════════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-gallery">
+        <div class="section-header"><div><h2>Delivery Gallery</h2><p>Upload photos of delivered furniture in customer homes</p></div></div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-camera"></i> Upload Delivery Photo</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"><i class="fa fa-info-circle" style="color:var(--gold);"></i> &nbsp;On mobile: tap the area below and select "Camera" to take a photo instantly.</p>
+          <form id="gallery-form" onsubmit="uploadGalleryItem(event)">
+            <div class="form-group">
+              <div class="upload-area">
+                <input type="file" id="gallery-file" accept="image/*,video/*" capture="environment">
+                <div class="upload-icon"><i class="fa fa-camera"></i></div>
+                <h4>Tap to Upload or Take Photo</h4>
+                <p>Photos & Videos welcome</p>
+                <span class="camera-hint"><i class="fa fa-camera"></i> Use phone camera directly</span>
+              </div>
+              <div id="gallery-preview" style="margin-top:10px;"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Caption / Customer Name</label>
+              <input type="text" id="gallery-caption" class="form-control" placeholder="e.g. 3-Seater Sofa delivered to Ramesh, Keshwapur">
+            </div>
+            <div class="btn-actions">
+              <button type="submit" class="btn btn-gold" id="gallery-upload-btn"><i class="fa fa-upload"></i> Upload to Gallery</button>
+            </div>
+            <div class="upload-progress" id="gallery-progress"><div class="upload-progress-bar" id="gallery-progress-bar"></div></div>
+          </form>
+        </div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-images"></i> All Gallery Photos</div>
+          <div class="admin-gallery-grid" id="gallery-grid"></div>
+        </div>
+      </div>
+
+      <!-- ═══ TESTIMONIALS ══════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-testimonials">
+        <div class="section-header">
+          <div><h2>Customer Reviews</h2><p>Manage testimonials shown on the website</p></div>
+          <button class="btn btn-gold" onclick="openTestimonialModal()"><i class="fa fa-plus"></i> Add Review</button>
+        </div>
+        <div class="testimonial-admin-grid" id="testimonials-grid"></div>
+      </div>
+
+      <!-- ═══ OFFERS ════════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-offers">
+        <div class="section-header"><div><h2>Festival Offers</h2><p>Create seasonal sale banners shown on the website</p></div></div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-bolt text-gold"></i> Quick Templates</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="fillOffer('Eid Sale 2025','Up to 30% OFF on all sofas and beds this Eid!','#3b5d50')"><i class="fa fa-star"></i> Eid Sale</button>
+            <button class="btn btn-outline btn-sm" onclick="fillOffer('Diwali Sale 2025','Diwali Special! Up to 25% OFF on home furniture.','#FF6B35')"><i class="fa fa-fire"></i> Diwali Sale</button>
+            <button class="btn btn-outline btn-sm" onclick="fillOffer('New Year Sale 2026','New Year! Flat 20% OFF on modular furniture.','#3498DB')"><i class="fa fa-glass-cheers"></i> New Year</button>
+            <button class="btn btn-outline btn-sm" onclick="fillOffer('Wedding Season Sale','Furnish your new home at special prices!','#f9bf29')"><i class="fa fa-heart"></i> Wedding</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-percent"></i> Create Offer Banner</div>
+          <form id="offer-form" onsubmit="saveOffer(event)">
+            <div class="form-group"><label class="form-label">Offer Title <span class="required">*</span></label><input type="text" id="offer-title" class="form-control" required placeholder="e.g. Eid Sale 2025"></div>
+            <div class="form-group"><label class="form-label">Description <span class="required">*</span></label><textarea id="offer-desc" class="form-control" required placeholder="e.g. Up to 30% OFF on all sofas!"></textarea></div>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Accent Color</label><input type="color" id="offer-color" class="form-control" value="#3b5d50"></div>
+              <div class="form-group"><label class="form-label">Expiry Date</label><input type="date" id="offer-expiry" class="form-control"></div>
+            </div>
+            <div class="btn-actions"><button type="submit" class="btn btn-gold"><i class="fa fa-save"></i> Publish Offer</button></div>
+          </form>
+        </div>
+        <div class="admin-card">
+          <div class="card-title"><i class="fa fa-list"></i> Active Offers</div>
+          <div id="offers-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ ANALYTICS ═════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-analytics">
+        <div class="section-header"><div><h2>Analytics</h2><p>Customer interaction tracking</p></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon gold"><i class="fa fa-eye"></i></div><div class="stat-info"><h3 id="an-views">0</h3><p>Total Page Views</p></div></div>
+          <div class="stat-card"><div class="stat-icon green"><i class="fab fa-whatsapp"></i></div><div class="stat-info"><h3 id="an-whatsapp">0</h3><p>WhatsApp Clicks</p></div></div>
+          <div class="stat-card"><div class="stat-icon blue"><i class="fa fa-phone"></i></div><div class="stat-info"><h3 id="an-calls">0</h3><p>Call Button Clicks</p></div></div>
+          <div class="stat-card"><div class="stat-icon wood"><i class="fa fa-calendar-check"></i></div><div class="stat-info"><h3 id="an-bookings">0</h3><p>Appointments Booked</p></div></div>
+        </div>
+        <div class="admin-card" style="margin-top:20px;">
+          <div class="card-title"><i class="fa fa-couch text-gold"></i> Most Viewed Products</div>
+          <div id="analytics-products-list"></div>
+        </div>
+        <div class="admin-card" style="margin-top:20px;">
+          <div class="card-title"><i class="fa fa-redo text-gold"></i> Reset Analytics</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Clear all analytics counters and start fresh.</p>
+          <button class="btn btn-danger btn-sm" onclick="resetAnalytics()"><i class="fa fa-trash"></i> Reset All Counters</button>
+        </div>
+      </div>
+
+      <!-- ═══ SECURITY ══════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-security">
+        <div class="section-header"><div><h2>Change Password</h2><p>Update your admin login credentials</p></div></div>
+        <div class="admin-card" style="max-width:480px;">
+          <div class="card-title"><i class="fa fa-lock"></i> Current Login Details</div>
+          <div style="background:var(--beige-warm);padding:16px;border-radius:10px;border:1px solid var(--beige-card);margin-bottom:20px;">
+            <div style="font-size:14px;line-height:2;color:var(--text-mid);">
+              <div>📧 <strong>Email:</strong> admin@metrofurniture.in</div>
+              <div>🔑 <strong>Password:</strong> Metro@2025</div>
+            </div>
+          </div>
+          <div class="card-title" style="margin-top:20px;"><i class="fa fa-edit"></i> How to Change Password</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.8;">
+            <p>Since this website stores data locally, the password is in the code file:</p>
+            <ol style="margin:12px 0 0 20px;">
+              <li>Open the file: <code style="background:var(--beige-card);padding:2px 6px;border-radius:4px;">js/store.js</code></li>
+              <li>Find line: <code style="background:var(--beige-card);padding:2px 6px;border-radius:4px;">ADMIN_PASSWORD = 'Metro@2025'</code></li>
+              <li>Replace <code style="background:var(--beige-card);padding:2px 6px;border-radius:4px;">Metro@2025</code> with your new password</li>
+              <li>Save the file and log in again</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-app -->
+
+<!-- ─── PRODUCT MODAL ──────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box" style="max-width:640px;">
+    <div class="modal-header">
+      <h3 class="modal-title" id="product-modal-title">Add New Product</h3>
+      <button class="modal-close" onclick="closeModal('product-modal')"><i class="fa fa-times"></i></button>
+    </div>
+    <form id="product-form" onsubmit="saveProduct(event)">
+      <input type="hidden" id="product-id">
+      <div class="form-group">
+        <label class="form-label">Product Name <span class="required">*</span></label>
+        <input type="text" id="product-name" class="form-control" required placeholder="e.g. Luxury Velvet Sofa Set">
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="product-category" class="form-control"><option value="">No Category</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Price (₹)</label>
+          <input type="number" id="product-price" class="form-control" placeholder="e.g. 25000" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea id="product-desc" class="form-control" placeholder="Describe the material, dimensions, colors available..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Product Image <span class="required">*</span></label>
+        <div class="upload-area">
+          <input type="file" id="product-image-file" accept="image/*">
+          <div class="upload-icon"><i class="fa fa-image"></i></div>
+          <h4>Upload Product Photo</h4>
+          <p>JPG, PNG, WebP — tap to take photo on phone</p>
+          <span class="camera-hint"><i class="fa fa-camera"></i> Mobile camera supported</span>
+        </div>
+        <div id="product-img-preview" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+      <div style="padding:14px 0;border-top:1px solid var(--beige-200);border-bottom:1px solid var(--beige-200);margin:12px 0;">
+        <div class="toggle-row">
+          <span class="toggle-label"><i class="fa fa-star" style="color:var(--gold);margin-right:6px;"></i> Mark as New Arrival</span>
+          <label class="toggle-switch"><input type="checkbox" id="product-new-arrival"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label"><i class="fa fa-fire" style="color:#E74C3C;margin-right:6px;"></i> Mark as Best Seller</span>
+          <label class="toggle-switch"><input type="checkbox" id="product-best-seller"><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="upload-progress" id="product-progress"><div class="upload-progress-bar" id="product-progress-bar"></div></div>
+      <div class="btn-actions" style="margin-top:16px;">
+        <button type="submit" class="btn btn-gold" id="save-product-btn"><i class="fa fa-save"></i> Save Product</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('product-modal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── TESTIMONIAL MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="testimonial-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="testimonial-modal-title">Add Customer Review</h3>
+      <button class="modal-close" onclick="closeModal('testimonial-modal')"><i class="fa fa-times"></i></button>
+    </div>
+    <form id="testimonial-form" onsubmit="saveTestimonial(event)">
+      <input type="hidden" id="testimonial-id">
+      <div class="form-group"><label class="form-label">Customer Name <span class="required">*</span></label><input type="text" id="t-name" class="form-control" required placeholder="e.g. Ramesh Patil"></div>
+      <div class="form-group"><label class="form-label">Location / Role <span class="required">*</span></label><input type="text" id="t-role" class="form-control" required placeholder="e.g. Homeowner, Keshwapur, Hubballi"></div>
+      <div class="form-group"><label class="form-label">Review <span class="required">*</span></label><textarea id="t-review" class="form-control" rows="4" required placeholder="What did the customer say?"></textarea></div>
+      <div class="form-group">
+        <label class="form-label">Star Rating</label>
+        <div class="star-rating-input">
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5">★</label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4">★</label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3">★</label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2">★</label>
+          <input type="radio" name="rating" id="r1" value="1"><label for="r1">★</label>
+        </div>
+      </div>
+      <div class="btn-actions">
+        <button type="submit" class="btn btn-gold"><i class="fa fa-save"></i> Save Review</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('testimonial-modal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── CATEGORY MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="category-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="category-modal-title">Add Category / File</h3>
+      <button class="modal-close" onclick="closeModal('category-modal')"><i class="fa fa-times"></i></button>
+    </div>
+    <form id="category-form" onsubmit="saveCategory(event)">
+      <input type="hidden" id="category-id">
+      <div class="form-group">
+        <label class="form-label">Category Name <span class="required">*</span></label>
+        <input type="text" id="category-name" class="form-control" required placeholder="e.g. Sofa Sets, Beds, Dining Tables">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category Cover Image</label>
+        <div class="upload-area" id="cat-upload-trigger">
+          <input type="file" id="category-image-file" accept="image/*">
+          <div class="upload-icon"><i class="fa fa-image"></i></div>
+          <h4>Upload Cover Image</h4>
+          <p>JPG, PNG, WebP — tap to take photo on phone</p>
+          <span class="camera-hint"><i class="fa fa-camera"></i> Mobile camera supported</span>
+        </div>
+        <div id="category-img-preview" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+      <div class="upload-progress" id="category-progress"><div class="upload-progress-bar" id="category-progress-bar"></div></div>
+      <div class="btn-actions" style="margin-top:16px;">
+        <button type="submit" class="btn btn-gold" id="save-category-btn"><i class="fa fa-save"></i> Save Category</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('category-modal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── CONFIRM DELETE MODAL ──────────────────────────────────────────────── -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-header">
+      <h3 class="modal-title">Confirm Delete</h3>
+      <button class="modal-close" onclick="closeModal('confirm-modal')"><i class="fa fa-times"></i></button>
+    </div>
+    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:20px;" id="confirm-message">Are you sure?</p>
+    <div class="btn-actions">
+      <button class="btn btn-danger" id="confirm-delete-btn">Yes, Delete</button>
+      <button class="btn btn-outline" onclick="closeModal('confirm-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/store.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const session = getSession();
+  if (session) {
+    showApp(session);
+  } else {
+    document.getElementById('login-page').style.display = 'flex';
+  }
+  document.getElementById('r5').checked = true;
+
+  ['banner-title','banner-subtitle','banner-cta-text'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      document.getElementById('banner-preview-title').textContent = document.getElementById('banner-title').value;
+      document.getElementById('banner-preview-subtitle').textContent = document.getElementById('banner-subtitle').value;
+      document.getElementById('banner-preview-cta').textContent = document.getElementById('banner-cta-text').value;
+    });
+  });
+
+  document.getElementById('product-image-file').addEventListener('change', function() {
+    const preview = document.getElementById('product-img-preview');
+    preview.innerHTML = '';
+    Array.from(this.files).forEach(file => {
+      const url = URL.createObjectURL(file);
+      const img = document.createElement('img');
+      img.src = url;
+      img.style.cssText = 'height:80px;width:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);';
+      preview.appendChild(img);
+    });
+  });
+
+  document.getElementById('gallery-file').addEventListener('change', function() {
+    const preview = document.getElementById('gallery-preview');
+    preview.innerHTML = '';
+    const file = this.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    if (file.type.startsWith('image/')) {
+      const img = document.createElement('img');
+      img.src = url;
+      img.style.cssText = 'height:80px;width:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);';
+      preview.appendChild(img);
+    } else {
+      const vid = document.createElement('video');
+      vid.src = url; vid.controls = true;
+      vid.style.cssText = 'height:80px;border-radius:8px;';
+      preview.appendChild(vid);
+    }
+  });
+
+  document.getElementById('banner-image-file').addEventListener('change', function() {
+    const preview = document.getElementById('banner-img-preview');
+    preview.innerHTML = '';
+    if (!this.files[0]) return;
+    const url = URL.createObjectURL(this.files[0]);
+    const img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'height:80px;border-radius:8px;border:2px solid var(--gold);';
+    preview.appendChild(img);
+  });
+
+  document.getElementById('category-image-file').addEventListener('change', function() {
+    const preview = document.getElementById('category-img-preview');
+    preview.innerHTML = '';
+    if (!this.files[0]) return;
+    const url = URL.createObjectURL(this.files[0]);
+    const img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'height:80px;width:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);';
+    preview.appendChild(img);
+  });
+
+  document.getElementById('why-choose-us-file').addEventListener('change', function() {
+    const preview = document.getElementById('why-choose-us-preview');
+    preview.innerHTML = '';
+    if (!this.files[0]) return;
+    const url = URL.createObjectURL(this.files[0]);
+    const img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'height:80px;width:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);';
+    preview.appendChild(img);
+  });
+
+  document.getElementById('footer-sofa-file').addEventListener('change', function() {
+    const preview = document.getElementById('footer-sofa-preview');
+    preview.innerHTML = '';
+    if (!this.files[0]) return;
+    const url = URL.createObjectURL(this.files[0]);
+    const img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'height:80px;width:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);';
+    preview.appendChild(img);
+  });
+});
+
+function showApp(session) {
+  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('admin-app').classList.add('active');
+  document.getElementById('admin-badge').textContent = session.email.split('@')[0];
+  loadAll();
+}
+
+function loadAll() {
+  loadDashboardStats();
+  renderCategoriesList();
+  renderProductsTable(getProducts());
+  renderGalleryGrid();
+  renderTestimonialsGrid();
+  loadBannerForm();
+  loadSectionCovers();
+  loadOffers();
+  loadAnalytics();
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const errEl = document.getElementById('login-error');
+  errEl.classList.remove('show');
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-top-color:var(--wood-900);"></div> Signing in...';
+  setTimeout(() => {
+    try {
+      const session = signIn(
+        document.getElementById('login-email').value,
+        document.getElementById('login-password').value
+      );
+      showApp(session);
+    } catch(err) {
+      errEl.textContent = '⚠️ ' + err.message;
+      errEl.classList.add('show');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa fa-sign-in-alt"></i> Sign In to Dashboard';
+    }
+  }, 500);
+}
+
+function handleLogout() {
+  signOut();
+  location.reload();
+}
+
+const tabTitles = {
+  dashboard:'Dashboard', banner:'Homepage Banner', categories:'Categories',
+  products:'Products', gallery:'Delivery Gallery', testimonials:'Testimonials',
+  offers:'Festival Offers', analytics:'Analytics', security:'Change Password'
+};
+
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const navEl = document.querySelector(`.nav-item[onclick="showTab('${name}')"]`);
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('topbar-title').textContent = tabTitles[name] || name;
+  closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('admin-sidebar').classList.toggle('open');
+  document.getElementById('sidebar-backdrop').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('admin-sidebar').classList.remove('open');
+  document.getElementById('sidebar-backdrop').classList.remove('show');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function confirmDelete(msg, fn) {
+  document.getElementById('confirm-message').textContent = msg;
+  document.getElementById('confirm-delete-btn').onclick = () => {
+    closeModal('confirm-modal');
+    try { fn(); showToast('Deleted!', 'success'); loadAll(); }
+    catch(e) { showToast('Error: ' + e.message, 'error'); }
+  };
+  openModal('confirm-modal');
+}
+
+function showToast(msg, type='success') {
+  const icons = { success:'fa-check-circle', error:'fa-exclamation-circle', info:'fa-info-circle' };
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fa ${icons[type]||icons.info}"></i> ${msg}`;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+function loadDashboardStats() {
+  document.getElementById('stat-products').textContent    = getProducts().length;
+  document.getElementById('stat-categories').textContent = getCategories().length;
+  document.getElementById('stat-gallery').textContent    = getDeliveryGallery().length;
+  document.getElementById('stat-testimonials').textContent = getTestimonials().length;
+}
+
+function loadBannerForm() {
+  const b = getHomepageBanner();
+  document.getElementById('banner-title').value    = b.title || '';
+  document.getElementById('banner-subtitle').value = b.subtitle || '';
+  document.getElementById('banner-cta-text').value = b.cta_text || '';
+  document.getElementById('banner-cta-link').value = b.cta_link || '';
+  document.getElementById('banner-preview-title').textContent    = b.title || '';
+  document.getElementById('banner-preview-subtitle').textContent = b.subtitle || '';
+  document.getElementById('banner-preview-cta').textContent      = b.cta_text || 'Visit Showroom';
+  if (b.image_url) {
+    document.getElementById('banner-img-preview').innerHTML =
+      `<img src="${b.image_url}" style="height:80px;border-radius:8px;border:2px solid var(--gold);">`;
+  }
+}
+
+async function saveBanner(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('[type=submit]');
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;"></div> Saving...';
+  try {
+    const updates = {
+      title:    document.getElementById('banner-title').value,
+      subtitle: document.getElementById('banner-subtitle').value,
+      cta_text: document.getElementById('banner-cta-text').value,
+      cta_link: document.getElementById('banner-cta-link').value,
+    };
+    const imgFile = document.getElementById('banner-image-file').files[0];
+    if (imgFile) {
+      updates.image_url = await uploadFile(imgFile, 'banners');
+    }
+    updateHomepageBanner(updates);
+    showToast('Banner saved!', 'success');
+  } catch(err) { showToast('Error: ' + err.message, 'error'); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fa fa-save"></i> Save Banner'; }
+}
+
+function loadSectionCovers() {
+  const covers = getSectionCovers();
+  
+  const wImg = document.getElementById('why-choose-us-preview');
+  if (wImg && covers.why_choose_us) {
+    wImg.innerHTML = `<img src="${covers.why_choose_us}" style="height:80px;border-radius:8px;border:2px solid var(--gold);">`;
+  }
+  
+  const fImg = document.getElementById('footer-sofa-preview');
+  if (fImg && covers.footer_sofa) {
+    fImg.innerHTML = `<img src="${covers.footer_sofa}" style="height:80px;border-radius:8px;border:2px solid var(--gold);">`;
+  }
+}
+
+async function saveSectionCovers(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('[type=submit]');
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;"></div> Saving...';
+  
+  try {
+    const updates = {};
+    
+    const whyChooseFile = document.getElementById('why-choose-us-file').files[0];
+    if (whyChooseFile) {
+      updates.why_choose_us = await uploadFile(whyChooseFile, 'covers');
+    }
+    
+    const footerSofaFile = document.getElementById('footer-sofa-file').files[0];
+    if (footerSofaFile) {
+      updates.footer_sofa = await uploadFile(footerSofaFile, 'covers');
+    }
+    
+    updateSectionCovers(updates);
+    showToast('Section images saved successfully!', 'success');
+    loadSectionCovers();
+  } catch (err) {
+    showToast('Error: ' + err.message, 'error');
+  } finally {
+    btn.disabled = false; btn.innerHTML = '<i class="fa fa-save"></i> Save Section Images';
+  }
+}
+
+function renderCategoriesList() {
+  const cats = getCategories();
+  const el = document.getElementById('categories-list');
+  if (!cats.length) {
+    el.innerHTML = '<div class="empty-state"><i class="fa fa-tags"></i><h3>No categories yet</h3><p>Click "Add Category" to create one.</p></div>';
+    return;
+  }
+  el.innerHTML = `<div class="admin-table-wrap"><table class="admin-table">
+    <thead><tr><th>Cover</th><th>Name</th><th>Slug</th><th>Actions</th></tr></thead>
+    <tbody>${cats.map(c => `<tr>
+      <td>
+        <img src="${c.image_url || 'images/couch.png'}" style="width:40px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--beige-300);" onerror="this.src='images/couch.png'">
+      </td>
+      <td><strong>${c.name}</strong></td>
+      <td><code style="font-size:12px;background:var(--beige-200);padding:2px 8px;border-radius:4px;">${c.slug}</code></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openCategoryModal('${c.id}')" title="Edit Category"><i class="fa fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('Delete category &quot;${c.name}&quot;?',()=>{deleteCategory('${c.id}');})"><i class="fa fa-trash"></i></button>
+      </td>
+    </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function openCategoryModal(catId = null) {
+  document.getElementById('category-form').reset();
+  document.getElementById('category-id').value = '';
+  document.getElementById('category-img-preview').innerHTML = '';
+  document.getElementById('category-modal-title').textContent = 'Add Category / File';
+  
+  if (catId) {
+    const cats = getCategories();
+    const c = cats.find(x => x.id === catId);
+    if (c) {
+      document.getElementById('category-modal-title').textContent = 'Edit Category / File';
+      document.getElementById('category-id').value = c.id;
+      document.getElementById('category-name').value = c.name;
+      if (c.image_url) {
+        document.getElementById('category-img-preview').innerHTML = 
+          `<img src="${c.image_url}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);">`;
+      }
+    }
+  }
+  openModal('category-modal');
+}
+
+async function saveCategory(e) {
+  e.preventDefault();
+  const id = document.getElementById('category-id').value;
+  const name = document.getElementById('category-name').value.trim();
+  const fileInput = document.getElementById('category-image-file');
+  const btn = document.getElementById('save-category-btn');
+  const progress = document.getElementById('category-progress');
+  const bar = document.getElementById('category-progress-bar');
+  
+  if (!name) { showToast('Please enter a category name', 'error'); return; }
+  
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;"></div> Saving...';
+  progress.classList.add('active');
+  bar.style.width = '20%';
+  
+  try {
+    let imgUrl = '';
+    if (fileInput.files[0]) {
+      bar.style.width = '60%';
+      imgUrl = await uploadFile(fileInput.files[0], 'categories');
+    }
+    bar.style.width = '85%';
+    
+    if (id) {
+      updateCategory(id, name, imgUrl);
+      showToast('Category updated!', 'success');
+    } else {
+      createCategory(name, imgUrl);
+      showToast('Category created!', 'success');
+    }
+    bar.style.width = '100%';
+    closeModal('category-modal');
+    loadAll();
+  } catch(err) {
+    showToast('Error: ' + err.message, 'error');
+  } finally {
+    progress.classList.remove('active');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-save"></i> Save Category';
+  }
+}
+
+function populateCategoryDropdown() {
+  const sel = document.getElementById('product-category');
+  const cats = getCategories();
+  if (sel) {
+    sel.innerHTML = '<option value="">No Category</option>' +
+      cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  }
+}
+
+let _allProducts = [];
+
+function renderProductsTable(products) {
+  _allProducts = getProducts();
+  const tbody = document.getElementById('products-table-body');
+  if (!products.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fa fa-couch"></i><h3>No products yet</h3><p>Click "Add Product" to add your first furniture item.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = products.map(p => `<tr>
+    <td><img class="table-thumb" src="${p.image_url||''}" alt="${p.name}" style="${!p.image_url?'display:none':''}" onerror="this.style.display='none'"><span style="${p.image_url?'display:none':''}"><i class="fa fa-image" style="font-size:24px;color:var(--beige-card);"></i></span></td>
+    <td class="product-name-cell">${p.name}</td>
+    <td>${p.categories ? `<span class="category-badge">${p.categories.name}</span>` : '<span style="color:var(--text-muted);font-size:12px;">—</span>'}</td>
+    <td>${p.price ? `<strong>${formatPrice(p.price)}</strong>` : '<span style="color:var(--text-muted);">—</span>'}</td>
+    <td><span class="status-badge ${p.is_new_arrival?'yes':'no'}">${p.is_new_arrival?'✓ Yes':'No'}</span></td>
+    <td><span class="status-badge ${p.is_best_seller?'yes':'no'}">${p.is_best_seller?'✓ Yes':'No'}</span></td>
+    <td class="table-actions">
+      <button class="btn btn-outline btn-sm" onclick="editProduct('${p.id}')"><i class="fa fa-edit"></i></button>
+      <button class="btn btn-danger btn-sm" onclick="confirmDelete('Delete &quot;${p.name}&quot;?',()=>{deleteProduct('${p.id}');})"><i class="fa fa-trash"></i></button>
+    </td>
+  </tr>`).join('')}
+
+function filterProducts(q) {
+  const lq = q.toLowerCase();
+  const filtered = _allProducts.filter(p =>
+    p.name.toLowerCase().includes(lq) || (p.description||'').toLowerCase().includes(lq)
+  );
+  renderProductsTable(filtered);
+}
+
+function openProductModal(product=null) {
+  document.getElementById('product-form').reset();
+  document.getElementById('product-img-preview').innerHTML = '';
+  document.getElementById('product-id').value = '';
+  document.getElementById('product-modal-title').textContent = 'Add New Product';
+  populateCategoryDropdown();
+  if (product) {
+    document.getElementById('product-modal-title').textContent = 'Edit Product';
+    document.getElementById('product-id').value = product.id;
+    document.getElementById('product-name').value = product.name || '';
+    document.getElementById('product-desc').value = product.description || '';
+    document.getElementById('product-price').value = product.price || '';
+    document.getElementById('product-category').value = product.category_id || '';
+    document.getElementById('product-new-arrival').checked = product.is_new_arrival || false;
+    document.getElementById('product-best-seller').checked = product.is_best_seller || false;
+    if (product.image_url) {
+      document.getElementById('product-img-preview').innerHTML =
+        `<img src="${product.image_url}" style="height:80px;width:80px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);">`;
+    }
+  }
+  openModal('product-modal');
+}
+
+function editProduct(id) {
+  const p = getProduct(id);
+  openProductModal(p);
+}
+
+async function saveProduct(e) {
+  e.preventDefault();
+  const btn = document.getElementById('save-product-btn');
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;border-top-color:var(--wood-900);"></div> Saving...';
+  const progress = document.getElementById('product-progress');
+  const bar = document.getElementById('product-progress-bar');
+  progress.classList.add('active'); bar.style.width = '30%';
+  try {
+    const existingId = document.getElementById('product-id').value;
+    let image_url = existingId ? getProduct(existingId).image_url : null;
+    const imgFile = document.getElementById('product-image-file').files[0];
+    if (imgFile) {
+      bar.style.width = '60%';
+      image_url = await uploadFile(imgFile, 'products');
+      bar.style.width = '90%';
+    }
+    if (!image_url && !existingId) {
+      showToast('Please upload a product image', 'error');
+      progress.classList.remove('active');
+      btn.disabled = false; btn.innerHTML = '<i class="fa fa-save"></i> Save Product';
+      return;
+    }
+    const payload = {
+      name:           document.getElementById('product-name').value,
+      description:    document.getElementById('product-desc').value,
+      price:          document.getElementById('product-price').value || null,
+      category_id:    document.getElementById('product-category').value || null,
+      is_new_arrival: document.getElementById('product-new-arrival').checked,
+      is_best_seller: document.getElementById('product-best-seller').checked,
+      image_url,
+    };
+    if (existingId) {
+      updateProduct(existingId, payload);
+      showToast('Product updated!', 'success');
+    } else {
+      createProduct(payload);
+      showToast('Product created!', 'success');
+    }
+    closeModal('product-modal');
+    loadAll();
+  } catch(err) { showToast('Error: ' + err.message, 'error'); }
+  finally {
+    progress.classList.remove('active');
+    btn.disabled = false; btn.innerHTML = '<i class="fa fa-save"></i> Save Product';
+  }
+}
+
+async function uploadGalleryItem(e) {
+  e.preventDefault();
+  const fileInput = document.getElementById('gallery-file');
+  const file = fileInput.files[0];
+  if (!file) { showToast('Please select a photo or video to upload', 'error'); return; }
+  const btn = document.getElementById('gallery-upload-btn');
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;border-top-color:var(--wood-900);"></div> Uploading...';
+  const progress = document.getElementById('gallery-progress');
+  const bar = document.getElementById('gallery-progress-bar');
+  progress.classList.add('active'); bar.style.width = '20%';
+  try {
+    bar.style.width = '50%';
+    const url = await uploadFile(file, 'gallery');
+    bar.style.width = '85%';
+    addDeliveryPhoto({
+      image_url: url,
+      caption: document.getElementById('gallery-caption').value,
+      type: file.type.startsWith('video/') ? 'video' : 'image',
+    });
+    bar.style.width = '100%';
+    showToast('Uploaded successfully!', 'success');
+    document.getElementById('gallery-form').reset();
+    document.getElementById('gallery-preview').innerHTML = '';
+    loadAll();
+  } catch(err) { showToast('Error: ' + err.message, 'error'); }
+  finally {
+    progress.classList.remove('active');
+    btn.disabled = false; btn.innerHTML = '<i class="fa fa-upload"></i> Upload to Gallery';
+  }
+}
+
+function renderGalleryGrid() {
+  const items = getDeliveryGallery();
+  const grid = document.getElementById('gallery-grid');
+  if (!items.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="fa fa-images"></i><h3>No gallery items yet</h3><p>Upload a delivery photo above.</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(item => `
+    <div class="gallery-thumb-card">
+      ${item.type==='video' ? `<video src="${item.image_url}"></video><div class="video-badge"><i class="fa fa-play"></i> Video</div>` : `<img src="${item.image_url}">`}
+      <div class="thumb-overlay"><div class="thumb-caption">${item.caption||''}</div></div>
+      <button class="thumb-delete" onclick="confirmDelete('Delete this gallery photo?',()=>{deleteDeliveryPhoto('${item.id}');})"><i class="fa fa-trash"></i></button>
+    </div>`).join('');
+}
+
+function openTestimonialModal(t=null) {
+  document.getElementById('testimonial-form').reset();
+  document.getElementById('testimonial-id').value = '';
+  document.getElementById('testimonial-modal-title').textContent = 'Add Customer Review';
+  if (t) {
+    document.getElementById('testimonial-modal-title').textContent = 'Edit Review';
+    document.getElementById('testimonial-id').value = t.id;
+    document.getElementById('t-name').value = t.name || '';
+    document.getElementById('t-role').value = t.role || '';
+    document.getElementById('t-review').value = t.review || '';
+    const ratingEl = document.querySelector(`input[name="rating"][value="${t.rating}"]`);
+    if (ratingEl) ratingEl.checked = true;
+  }
+  openModal('testimonial-modal');
+}
+
+function saveTestimonial(e) {
+  e.preventDefault();
+  const id = document.getElementById('testimonial-id').value;
+  const ratingEl = document.querySelector('input[name="rating"]:checked');
+  const payload = {
+    name:    document.getElementById('t-name').value,
+    role:    document.getElementById('t-role').value,
+    review:  document.getElementById('t-review').value,
+    rating:  ratingEl ? Number(ratingEl.value) : 5,
+  };
+  try {
+    if (id) {
+      updateTestimonial(id, payload);
+      showToast('Review updated!', 'success');
+    } else {
+      addTestimonial(payload);
+      showToast('Review saved!', 'success');
+    }
+    closeModal('testimonial-modal');
+    loadAll();
+  } catch(err) { showToast('Error: ' + err.message, 'error'); }
+}
+
+function renderTestimonialsGrid() {
+  const list = getTestimonials();
+  const grid = document.getElementById('testimonials-grid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="fa fa-star"></i><h3>No reviews yet</h3><p>Click "Add Review" to save custom reviews.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(t => `
+    <div class="testimonial-admin-card">
+      <div class="t-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+      <div class="t-review">"${t.review}"</div>
+      <div class="t-author-row">
+        <div class="t-author"><h4>${t.name}</h4><p>${t.role}</p></div>
+        <div class="t-actions">
+          <button class="btn btn-outline btn-sm" onclick="editTestimonial('${t.id}')"><i class="fa fa-edit"></i></button>
+          <button class="btn btn-danger btn-sm" onclick="confirmDelete('Delete this review?',()=>{deleteTestimonial('${t.id}');})"><i class="fa fa-trash"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function editTestimonial(id) {
+  const list = getTestimonials();
+  const t = list.find(x => x.id === id);
+  if (t) openTestimonialModal(t);
+}
+
+function fillOffer(title, desc, color) {
+  document.getElementById('offer-title').value = title;
+  document.getElementById('offer-desc').value  = desc;
+  document.getElementById('offer-color').value = color;
+}
+
+function saveOffer(e) {
+  e.preventDefault();
+  const payload = {
+    id: uid(),
+    title: document.getElementById('offer-title').value,
+    desc:  document.getElementById('offer-desc').value,
+    color: document.getElementById('offer-color').value,
+    expiry: document.getElementById('offer-expiry').value || null,
+  };
+  const list = load(KEYS.OFFERS, []);
+  list.push(payload);
+  store(KEYS.OFFERS, list);
+  showToast('Offer published!', 'success');
+  document.getElementById('offer-form').reset();
+  loadOffers();
+}
+
+function loadOffers() {
+  const list = load(KEYS.OFFERS, []);
+  const el = document.getElementById('offers-list');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><i class="fa fa-percent"></i><h3>No active offers</h3><p>Create an offer above.</p></div>';
+    return;
+  }
+  el.innerHTML = `<div class="admin-table-wrap"><table class="admin-table">
+    <thead><tr><th>Offer</th><th>Color</th><th>Expires</th><th>Action</th></tr></thead>
+    <tbody>${list.map(o => `<tr>
+      <td><strong>${o.title}</strong><br><span style="font-size:12px;color:var(--text-muted);">${o.desc}</span></td>
+      <td><span style="display:inline-block;width:20px;height:20px;background:${o.color};border-radius:4px;border:1px solid var(--beige-300);"></span></td>
+      <td>${o.expiry||'<span style="color:var(--text-muted);">Never</span>'}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteOffer('${o.id}')"><i class="fa fa-trash"></i></button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+function deleteOffer(id) {
+  const list = load(KEYS.OFFERS, []).filter(x => x.id !== id);
+  store(KEYS.OFFERS, list);
+  showToast('Offer deleted!', 'success');
+  loadOffers();
+}
+
+function loadAnalytics() {
+  const data = loadAnalyticsData();
+  document.getElementById('an-views').textContent = data.views;
+  document.getElementById('an-whatsapp').textContent = data.wa;
+  document.getElementById('an-calls').textContent = data.calls;
+  document.getElementById('an-bookings').textContent = data.bookings;
+  
+  // Render Most Viewed Products list
+  const products = getProducts();
+  const sorted = products.filter(p => (p.views || 0) > 0).sort((a,b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+  const listEl = document.getElementById('analytics-products-list');
+  if (listEl) {
+    if (!sorted.length) {
+      listEl.innerHTML = '<p class="text-muted small" style="padding:15px 0;">No product views tracked yet. Views are registered when products render on shop.html.</p>';
+      return;
+    }
+    listEl.innerHTML = `<div class="admin-table-wrap"><table class="admin-table">
+      <thead><tr><th>Image</th><th>Product Name</th><th>Category</th><th>Views</th></tr></thead>
+      <tbody>${sorted.map(p => `<tr>
+        <td>
+          <img src="${p.image_url||'images/couch.png'}" style="width:30px;height:30px;object-fit:cover;border-radius:4px;" onerror="this.src='images/couch.png'">
+        </td>
+        <td><strong>${p.name}</strong></td>
+        <td>${p.categories ? `<span class="category-badge">${p.categories.name}</span>` : '—'}</td>
+        <td><strong style="color:var(--gold); font-size:14px;">${p.views || 0} views</strong></td>
+      </tr>`).join('')}</tbody></table></div>`;
+  }
+}
+
+function resetAnalytics() {
+  if (confirm('Are you sure you want to reset all analytics counters to zero?')) {
+    clearAnalytics();
+    showToast('Analytics counters reset!', 'success');
+    loadAnalytics();
+  }
+}
+</script>
+</body>
+</html>
