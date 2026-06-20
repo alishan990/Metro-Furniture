@@ -1,0 +1,15 @@
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# Prepros config
+prepros-6.config
+.prepros-config*
+prepros.config
+
+# Temp / Local config
+.vscode/
+.idea/
+*.tmp
+*.bak
